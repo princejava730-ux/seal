@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>$PUNK — The Punk Seal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #f7f4ef;
+      --bg2:       #efeae2;
+      --bg3:       #e8e2d8;
+      --dark:      #12111a;
+      --dark2:     #1c1b28;
+      --dark3:     #252438;
+      --border:    #ddd8cf;
+      --border-d:  #2e2d42;
+      --text:      #1a1825;
+      --text-muted:#7a7389;
+      --teal:      #00b8a9;
+      --teal-light:#e0f7f5;
+      --purple:    #8b5cf6;
+      --purple-light: #ede9fe;
+      --pink:      #e84393;
+      --yellow:    #f5c842;
+      --radius:    16px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 40px;
+      background: rgba(247, 244, 239, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo img {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid var(--teal);
+      box-shadow: 0 0 14px rgba(0,184,169,.28);
+    }
+    .nav-logo-text {
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: var(--dark);
+      letter-spacing: -0.5px;
+    }
+    .nav-logo-text span { color: var(--teal); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 9px;
+      transition: color .2s, background .2s;
+    }
+    .nav-links a:hover { color: var(--text); background: var(--bg2); }
+
+    /* ─── BUTTONS ─── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 11px 24px;
+      border-radius: 12px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform .15s, box-shadow .15s, opacity .15s;
+      line-height: 1;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-primary {
+      background: var(--teal);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(0, 184, 169, 0.3);
+    }
+    .btn-primary:hover { box-shadow: 0 8px 30px rgba(0, 184, 169, 0.45); }
+
+    .btn-dark {
+      background: var(--dark);
+      color: #fff;
+    }
+    .btn-dark:hover { background: var(--dark2); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--teal); color: var(--teal); }
+
+    .btn-outline-light {
+      background: rgba(255,255,255,.14);
+      color: #fff;
+      border: 1.5px solid rgba(255,255,255,.35);
+    }
+    .btn-outline-light:hover { background: rgba(255,255,255,.22); border-color: rgba(255,255,255,.55); }
+
+    /* ─── HERO ─── */
+    #hero {
+      background: var(--dark);
+      padding: 110px 40px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* subtle noise texture */
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      opacity: .4;
+    }
+
+    .hero-blob1 {
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,184,169,.12) 0%, transparent 70%);
+      top: -100px; right: -100px;
+      pointer-events: none;
+    }
+    .hero-blob2 {
+      position: absolute;
+      width: 350px; height: 350px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(139,92,246,.1) 0%, transparent 70%);
+      bottom: -50px; left: 5%;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-left {}
+
+    .ticker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px 6px 8px;
+      background: rgba(0,184,169,.12);
+      border: 1px solid rgba(0,184,169,.25);
+      border-radius: 100px;
+      margin-bottom: 24px;
+    }
+    .ticker-pill img {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .ticker-pill-text {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--teal);
+      letter-spacing: 1px;
+    }
+    .ticker-dot {
+      width: 6px; height: 6px;
+      background: var(--teal);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity:1; transform:scale(1); }
+      50% { opacity:.4; transform:scale(.7); }
+    }
+
+    .hero-h1 {
+      font-size: clamp(2.6rem, 5.5vw, 4.8rem);
+      font-weight: 700;
+      letter-spacing: -2.5px;
+      line-height: 1.0;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+    .hero-h1 em {
+      font-style: normal;
+      color: var(--teal);
+    }
+
+    .hero-sub {
+      color: rgba(255,255,255,.5);
+      font-size: 1.05rem;
+      line-height: 1.65;
+      margin-bottom: 36px;
+      max-width: 420px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 44px;
+    }
+
+    .hero-social {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hero-social-label {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,.3);
+      margin-right: 4px;
+      letter-spacing: .5px;
+    }
+    .hero-social a {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 9px;
+      color: rgba(255,255,255,.65);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+    .hero-social a:hover {
+      background: rgba(255,255,255,.12);
+      color: #fff;
+      border-color: rgba(255,255,255,.2);
+    }
+    .hero-social svg { width: 15px; height: 15px; }
+
+    /* ─── VIDEO SIDE ─── */
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .video-frame {
+      width: 100%;
+      max-width: 380px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #000;
+      border: 2px solid rgba(255,255,255,.08);
+      box-shadow: 0 24px 80px rgba(0,0,0,.5), 0 0 0 1px rgba(0,184,169,.1);
+      position: relative;
+    }
+
+    .video-frame iframe {
+      display: block;
+      width: 100%;
+      height: 580px;
+      border: none;
+    }
+
+    .video-caption {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,.3);
+      text-align: center;
+      letter-spacing: .3px;
+    }
+
+    /* ─── DIVIDER ─── */
+    .divider-strip {
+      background: var(--teal);
+      padding: 14px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .divider-track {
+      display: inline-flex;
+      gap: 40px;
+      animation: marquee 18s linear infinite;
+    }
+    .divider-track span {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: rgba(0,0,0,.55);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    .divider-track span.sep { color: rgba(0,0,0,.25); }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ─── SECTIONS ─── */
+    .section { padding: 96px 40px; }
+
+    .section-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .section-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 2.5px;
+      color: var(--teal);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -1.5px;
+      line-height: 1.08;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      max-width: 520px;
+      margin-bottom: 52px;
+      line-height: 1.65;
+    }
+
+    /* ─── ABOUT ─── */
+    #about { background: var(--bg); }
+
+    .about-hero-block {
+      background: var(--dark);
+      border-radius: 24px;
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 36px;
+      align-items: center;
+      margin-bottom: 24px;
+      overflow: hidden;
+      position: relative;
+    }
+    .about-hero-block::after {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,184,169,.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .about-hero-text h3 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -.5px;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+    .about-hero-text p {
+      color: rgba(255,255,255,.5);
+      font-size: 1.1rem;
+      line-height: 1.75;
+    }
+    .about-hero-text p + p { margin-top: 12px; }
+
+    .about-logo-wrap {
+      position: relative;
+      z-index: 1;
+    }
+    .about-logo-img {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(0,184,169,.4);
+      box-shadow: 0 0 50px rgba(0,184,169,.2);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 22px;
+      transition: border-color .2s, transform .2s, box-shadow .2s;
+    }
+    .card:hover {
+      border-color: var(--teal);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(0,184,169,.1);
+    }
+    .card-icon { font-size: 1.7rem; margin-bottom: 12px; }
+    .card-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 7px; }
+    .card-text { color: var(--text-muted); font-size: 0.87rem; line-height: 1.6; }
+
+    /* token strip */
+    .token-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-top: 0;
+    }
+    .token-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 16px;
+      text-align: center;
+      transition: border-color .2s;
+    }
+    .token-item:hover { border-color: var(--teal); }
+    .token-val {
+      font-family: 'Space Mono', monospace;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 5px;
+    }
+    .token-lbl { font-size: 0.77rem; color: var(--text-muted); letter-spacing: .3px; }
+
+    /* ─── HOW TO BUY ─── */
+    #how-to-buy { background: var(--dark); }
+
+    #how-to-buy h2 { color: #fff; }
+    #how-to-buy .section-tag { color: var(--teal); }
+    #how-to-buy .section-desc { color: rgba(255,255,255,.45); }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .step {
+      background: rgba(255,255,255,.04);
+      border: 1px solid var(--border-d);
+      border-radius: var(--radius);
+      padding: 28px 22px;
+      transition: border-color .2s, background .2s;
+    }
+    .step:hover {
+      border-color: rgba(0,184,169,.4);
+      background: rgba(0,184,169,.04);
+    }
+
+    .step-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--teal);
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+      opacity: .8;
+    }
+    .step-icon { font-size: 1.6rem; margin-bottom: 12px; }
+    .step h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 8px; color: #fff; }
+    .step p { color: rgba(255,255,255,.45); font-size: 0.85rem; line-height: 1.6; }
+
+    .buy-cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* ─── CA FIELD ─── */
+    .ca-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 12px;
+      padding: 10px 14px 10px 16px;
+      cursor: pointer;
+      transition: background .2s, border-color .2s;
+      max-width: 100%;
+      margin-bottom: 32px;
+      user-select: none;
+    }
+    .ca-box:hover {
+      background: rgba(255,255,255,.1);
+      border-color: rgba(0,184,169,.4);
+    }
+    .ca-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--teal);
+      letter-spacing: 1.5px;
+      white-space: nowrap;
+    }
+    .ca-value {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,.6);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 220px;
+    }
+    .ca-copy-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      background: rgba(0,184,169,.15);
+      border-radius: 7px;
+      transition: background .2s;
+    }
+    .ca-box:hover .ca-copy-btn { background: rgba(0,184,169,.28); }
+    .ca-copy-btn svg { width: 14px; height: 14px; color: var(--teal); }
+    .ca-copied-msg {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--teal);
+      font-weight: 700;
+      letter-spacing: 1px;
+      display: none;
+    }
+    .ca-box.copied .ca-copied-msg { display: block; }
+    .ca-box.copied .ca-value { display: none; }
+    .ca-box.copied .ca-copy-btn { background: rgba(0,184,169,.28); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      padding: 44px 40px;
+    }
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .footer-logo img {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .footer-logo-text {
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+    }
+    .footer-logo-text span { color: var(--teal); }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color .2s;
+    }
+    .footer-links a:hover { color: var(--teal); }
+
+    .footer-right { text-align: right; }
+    .footer-copy { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px; }
+    .footer-disc { font-size: 0.72rem; color: var(--text-muted); opacity: .6; max-width: 320px; line-height: 1.5; }
+
+    /* ─── ANIMATIONS ─── */
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(32px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      33%       { transform: translateY(-14px) rotate(1.5deg); }
+      66%       { transform: translateY(-6px) rotate(-1deg); }
+    }
+    @keyframes blobDrift {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33%       { transform: translate(35px, -25px) scale(1.06); }
+      66%       { transform: translate(-20px, 14px) scale(0.96); }
+    }
+    @keyframes videoFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50%       { transform: translateY(-12px) rotate(0.6deg); }
+    }
+    @keyframes glitch {
+      0%, 88%, 100% { transform: none; filter: none; }
+      89% { transform: skew(-1.5deg); filter: hue-rotate(15deg); }
+      90% { transform: skew(1deg) translateX(5px); filter: none; }
+      91% { transform: none; }
+      93% { transform: translateX(-3px) skew(-0.5deg); filter: hue-rotate(-10deg); }
+      94% { transform: none; filter: none; }
+    }
+    @keyframes shimmer {
+      0%   { background-position: -200% center; }
+      100% { background-position:  200% center; }
+    }
+    @keyframes btnPulse {
+      0%, 100% { box-shadow: 0 4px 20px rgba(0,184,169,.3); }
+      50%       { box-shadow: 0 4px 38px rgba(0,184,169,.65), 0 0 0 5px rgba(0,184,169,.1); }
+    }
+    @keyframes logoGlow {
+      0%, 100% { box-shadow: 0 0 30px rgba(0,184,169,.15); }
+      50%       { box-shadow: 0 0 60px rgba(0,184,169,.35), 0 0 100px rgba(0,184,169,.1); }
+    }
+
+    /* Hero entrance — staggered (h1 handled separately above) */
+    .hero-left > *:not(.hero-h1) {
+      opacity: 0;
+      animation: fadeUp .65s cubic-bezier(.22,1,.36,1) forwards;
+    }
+    .hero-left > *:nth-child(2) { animation-delay: .18s; }
+    .hero-left > *:nth-child(3) { animation-delay: .32s; }
+    .hero-left > *:nth-child(4) { animation-delay: .46s; }
+    .hero-left > *:nth-child(5) { animation-delay: .60s; }
+
+    .hero-right {
+      opacity: 0;
+      animation: fadeUp .8s cubic-bezier(.22,1,.36,1) .2s forwards;
+    }
+
+    /* Blobs drift */
+    .hero-blob1 { animation: blobDrift 13s ease-in-out infinite; }
+    .hero-blob2 { animation: blobDrift 18s ease-in-out infinite reverse; }
+
+    /* Video float */
+    .video-frame { animation: videoFloat 5.5s ease-in-out infinite; }
+
+    /* Logo float + glow */
+    .about-logo-img {
+      animation: float 6s ease-in-out infinite, logoGlow 6s ease-in-out infinite;
+    }
+
+    /* Periodic glitch on title — combined with fadeUp so it's not invisible */
+    .hero-h1 {
+      color: #fff !important;
+      opacity: 0;
+      animation: fadeUp .65s cubic-bezier(.22,1,.36,1) .05s forwards, glitch 9s ease-in-out 1.5s infinite;
+    }
+    .hero-h1 em { color: var(--teal) !important; }
+
+    /* Shimmer section tags */
+    .section-tag {
+      background: linear-gradient(90deg, var(--teal) 0%, #7ff4ec 45%, var(--teal) 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 3s linear infinite;
+    }
+
+    /* Button pulse */
+    .btn-primary {
+      background: #00d4c3;
+      font-size: 1rem;
+      letter-spacing: .3px;
+      animation: btnPulse 2.8s ease-in-out infinite;
+    }
+    .btn-primary:hover { animation: none; background: #00e8d5; box-shadow: 0 8px 36px rgba(0,184,169,.6); }
+    @keyframes btnPulse {
+      0%, 100% { box-shadow: 0 4px 20px rgba(0,184,169,.35); }
+      50%       { box-shadow: 0 6px 44px rgba(0,212,195,.7), 0 0 0 6px rgba(0,184,169,.12); }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .6s cubic-bezier(.22,1,.36,1), transform .6s cubic-bezier(.22,1,.36,1);
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-d1 { transition-delay: .08s; }
+    .reveal-d2 { transition-delay: .18s; }
+    .reveal-d3 { transition-delay: .28s; }
+    .reveal-d4 { transition-delay: .38s; }
+
+    /* ─── MOON BUTTON ─── */
+    .moon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 18px;
+      background: rgba(26,24,37,.9);
+      color: #fff;
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 1px;
+      border: 1.5px solid rgba(255,255,255,.12);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color .2s, background .2s;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .moon-btn:hover {
+      border-color: rgba(92,200,194,.45);
+      background: rgba(37,36,56,.95);
+    }
+    .moon-btn.active {
+      background: linear-gradient(135deg, #00b8a9 0%, #008f84 100%);
+      border-color: transparent;
+    }
+    .moon-btn .moon-icon { font-size: 1rem; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+      .hero-right { order: -1; }
+      .video-frame { max-width: 340px; margin: 0 auto; }
+      .video-frame iframe { height: 480px; }
+      .cards-grid { grid-template-columns: 1fr 1fr; }
+      .token-strip { grid-template-columns: repeat(3, 1fr); }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .about-hero-block { grid-template-columns: 1fr; }
+      .about-logo-img { width: 120px; height: 120px; }
+      .footer-inner { flex-direction: column; text-align: center; }
+      .footer-right { text-align: center; }
+      .footer-disc { margin: 0 auto; }
+    }
+
+    @media (max-width: 600px) {
+      nav { padding: 12px 20px; }
+      .nav-logo img { width: 40px; height: 40px; }
+      .nav-logo-text { font-size: 1.1rem; }
+      .nav-links a:not(.btn) { display: none; }
+      .section { padding: 64px 20px; }
+      #hero { padding: 90px 20px 60px; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; }
+      .token-strip { grid-template-columns: 1fr 1fr; }
+      .hero-btns { flex-direction: column; align-items: flex-start; }
+      footer { padding: 36px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════ NAV ══════════ -->
+<nav>
+  <a href="#" class="nav-logo">
+    <img src="logo.png" alt="$PUNK logo" />
+    <span class="nav-logo-text">$<span>SEAL</span></span>
+  </a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#how-to-buy">How to Buy</a>
+    <button class="moon-btn" id="moonBtn" onclick="toTheMoon()">
+      <span class="moon-icon">🚀</span>
+      <span id="moonBtnText">TO THE MOON</span>
+    </button>
+    <a href="#" class="btn btn-primary" style="padding:12px 28px;font-size:1rem;color:#fff;">Buy $PUNK</a>
+  </div>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section id="hero">
+  <div class="hero-blob1"></div>
+  <div class="hero-blob2"></div>
+
+  <div class="hero-inner">
+    <div class="hero-left">
+
+
+
+      <h1 class="hero-h1">
+        Rebel  <em>SEAL</em>
+      </h1>
+
+      <p class="hero-sub">
+        Someone petted a seal against the grain. The seal sprouted a mohawk.
+        The internet exploded. Now it's a coin.
+      </p>
+
+      <div class="hero-btns">
+        <a href="#" class="btn btn-primary" style="padding:13px 28px;font-size:1rem;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+          Buy $PUNK
+        </a>
+        <a href="#about" class="btn btn-outline-light" style="padding:13px 28px;font-size:1rem;">Learn More</a>
+      </div>
+
+      <div class="ca-box" onclick="copyCA(this)" title="Click to copy contract address">
+        <span class="ca-label">CA</span>
+        <span class="ca-value">YOUR_CONTRACT_ADDRESS_HERE</span>
+        <span class="ca-copied-msg">COPIED!</span>
+        <span class="ca-copy-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </span>
+      </div>
+
+      <div class="hero-social">
+        <span class="hero-social-label">FIND US</span>
+        <!-- Telegram -->
+        <a href="#">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248-1.97 9.283c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.938z"/></svg>
+          Telegram
+        </a>
+        <!-- Twitter / X -->
+        <a href="#">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          Twitter
+        </a>
+        <!-- Dexscreener -->
+        <a href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+          Dexscreener
+        </a>
+      </div>
+    </div>
+
+    <!-- VIDEO -->
+    <div class="hero-right">
+      <div class="video-frame">
+        <video
+          src="muvie.mp4"
+          autoplay
+          loop
+          muted
+          playsinline
+          style="width:100%;height:580px;object-fit:cover;display:block;"
+        ></video>
+      </div>
+      <p class="video-caption">The original mohawk moment</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ MARQUEE STRIP ══════════ -->
+<div class="divider-strip">
+  <div class="divider-track">
+    <span>$PUNK</span><span class="sep">✦</span>
+    <span>PUNK SEAL</span><span class="sep">✦</span>
+    <span>MOHAWK MODE</span><span class="sep">✦</span>
+    <span>AGAINST THE GRAIN</span><span class="sep">✦</span>
+    <span>0% TAX</span><span class="sep">✦</span>
+    <span>LP BURNED</span><span class="sep">✦</span>
+    <span>SOLANA</span><span class="sep">✦</span>
+    <span>$PUNK</span><span class="sep">✦</span>
+    <span>PUNK SEAL</span><span class="sep">✦</span>
+    <span>MOHAWK MODE</span><span class="sep">✦</span>
+    <span>AGAINST THE GRAIN</span><span class="sep">✦</span>
+    <span>0% TAX</span><span class="sep">✦</span>
+    <span>LP BURNED</span><span class="sep">✦</span>
+    <span>SOLANA</span><span class="sep">✦</span>
+  </div>
+</div>
+
+<!-- ══════════ ABOUT ══════════ -->
+<section id="about" class="section">
+  <div class="section-inner">
+    <div class="section-tag">// about $PUNK</div>
+    <h2>It started with one<br>wrong stroke.</h2>
+    <p class="section-desc">
+      Somebody petted a seal the wrong way. The seal got a mohawk. The internet lost its mind.
+    </p>
+
+    <div class="about-hero-block">
+      <div class="about-hero-text">
+       <h3>The Accidental Punk</h3>
+<p>
+  No stylist. No rebellion. All it takes is one silly move – and just like that, a mohawk appears.
+  One confused seal, one chaotic human, and suddenly… punk was born.
+</p>
+<p>
+  The internet did the rest. Zero context, maximum attitude.
+  $PUNK exists because some mistakes are too legendary not to be on-chain.
+  No roadmap. No logic. Just vibes, degens, and fur going the wrong way.
+</p>
+      </div>
+      <div class="about-logo-wrap">
+        <img class="about-logo-img" src="logo.png" alt="$PUNK logo" />
+      </div>
+    </div>
+
+    
+  </div>
+</section>
+
+<!-- ══════════ HOW TO BUY ══════════ -->
+<section id="how-to-buy" class="section">
+  <div class="section-inner">
+    <div class="section-tag">// how to buy</div>
+    <h2>Get your mohawk.<br>Buy $PUNK.</h2>
+    <p class="section-desc">The seal didn't need instructions to look this good. But you might need four steps.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">STEP 01</div>
+        <div class="step-icon">📱</div>
+        <h3>Get a Wallet</h3>
+        <p>Download Phantom or Solflare. Create a wallet, save your seed phrase somewhere safe. Don't pet it wrong.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">STEP 02</div>
+        <div class="step-icon">💰</div>
+        <h3>Load Up on SOL</h3>
+        <p>Buy SOL from any exchange — Coinbase, Binance, Kraken. Send it to your wallet. This is your ammo.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">STEP 03</div>
+        <div class="step-icon">🔄</div>
+        <h3>Open Pump.swap</h3>
+        <p>Go to jup.ag, paste the $PUNK contract address at the top of this page. Double check it — always.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">STEP 04</div>
+        <div class="step-icon">🦭</div>
+        <h3>Swap & Join the Herd</h3>
+        <p>Swap your SOL for $PUNK. Welcome to the mohawk gang. The seal approves of your life choices.</p>
+      </div>
+    </div>
+
+    <div class="buy-cta">
+      <a href="#" class="btn btn-primary" style="font-size:1rem;padding:14px 32px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        Buy $PUNK Now
+      </a>
+      <a href="#" class="btn btn-outline-light" style="font-size:1rem;padding:14px 32px;">
+        View Chart
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <img src="logo.png" alt="seal" />
+      <span class="footer-logo-text">$<span>SEAL</span></span>
+    </div>
+
+    <div class="footer-links">
+      <a href="#">Telegram</a>
+      <a href="#">Twitter</a>
+      <a href="#">Dexscreener</a>
+      <a href="#about">About</a>
+      <a href="#how-to-buy">How to Buy</a>
+    </div>
+
+    <div class="footer-right">
+      <p class="footer-copy">© 2026 $PUNK — The Punk Seal</p>
+      <p class="footer-disc">$PUNK is a meme coin with no intrinsic value. Not financial advice. DYOR.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── Copy CA ──
+  function copyCA(el) {
+    const ca = 'YOUR_CONTRACT_ADDRESS_HERE';
+    navigator.clipboard.writeText(ca).then(() => {
+      el.classList.add('copied');
+      setTimeout(() => el.classList.remove('copied'), 2000);
+    });
+  }
+
+  // ── TO THE MOON physics ──
+  let moonActive = false;
+  let moonBlocks = [];
+  let moonRAF = null;
+
+  function toTheMoon() {
+    if (moonActive) { returnToEarth(); return; }
+    moonActive = true;
+
+    document.getElementById('moonBtn').classList.add('active');
+    document.getElementById('moonBtnText').textContent = 'BACK TO EARTH';
+
+    // Only target buttons — small, non-overlapping, no layout collapse
+    const elements = [
+      ...document.querySelectorAll('a.btn, .hero-social a, .footer-links a, #moonBtn'),
+    ].filter(el => !el.closest('#moonBtn') || el.id === 'moonBtn');
+
+    moonBlocks = elements.map(el => {
+      const rect = el.getBoundingClientRect();
+
+      const orig = {
+        position: el.style.position, top: el.style.top,
+        left: el.style.left,         right: el.style.right,
+        bottom: el.style.bottom,     width: el.style.width,
+        height: el.style.height,     margin: el.style.margin,
+        zIndex: el.style.zIndex,     transform: el.style.transform,
+        transition: el.style.transition,
+      };
+
+      el.style.position   = 'fixed';
+      el.style.top        = rect.top + 'px';
+      el.style.left       = rect.left + 'px';
+      el.style.width      = rect.width + 'px';
+      el.style.height     = rect.height + 'px';
+      el.style.margin     = '0';
+      el.style.zIndex     = '9000';
+      el.style.transition = 'none';
+      el.style.transform  = 'rotate(0deg)';
+      el.style.willChange = 'top, left, transform';
+      el.style.pointerEvents = 'auto';
+
+      // Give each button a solid initial velocity in a random direction
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 6 + Math.random() * 5;
+
+      return {
+        el, orig,
+        x: rect.left,  y: rect.top,
+        ox: rect.left, oy: rect.top,
+        w: rect.width, h: rect.height,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        rot: 0,
+        rotV: (Math.random() - 0.5) * 1.5,
+        cd: {},  // collision cooldown map  { j: framesRemaining }
+      };
+    });
+
+    moonRAF = requestAnimationFrame(physicsTick);
+    setTimeout(() => { if (moonActive) returnToEarth(); }, 10000);
+  }
+
+  function physicsTick() {
+    if (!moonActive) return;
+
+    const W = window.innerWidth;
+    const H = window.innerHeight;
+    const BOUNCE  = 0.95;
+    const GRAVITY = 0;      // zero gravity — pure space flight
+
+    // ── Move blocks ──
+    moonBlocks.forEach((b, i) => {
+      b.vy  += GRAVITY;
+      b.x   += b.vx;
+      b.y   += b.vy;
+      b.rot += b.rotV;
+
+      // Walls
+      if (b.x <= 0)       { b.x = 0;       b.vx =  Math.abs(b.vx) * BOUNCE; b.rotV = (Math.random()-0.5)*2; }
+      if (b.x+b.w >= W)   { b.x = W-b.w;   b.vx = -Math.abs(b.vx) * BOUNCE; b.rotV = (Math.random()-0.5)*2; }
+      if (b.y <= 0)       { b.y = 0;       b.vy =  Math.abs(b.vy) * BOUNCE; }
+      if (b.y+b.h >= H)   { b.y = H-b.h;   b.vy = -Math.abs(b.vy) * BOUNCE; b.rotV = (Math.random()-0.5)*2; }
+
+      b.el.style.left      = b.x + 'px';
+      b.el.style.top       = b.y + 'px';
+      b.el.style.transform = `rotate(${b.rot}deg)`;
+
+      // Tick down cooldowns
+      for (const k in b.cd) { if (--b.cd[k] <= 0) delete b.cd[k]; }
+    });
+
+    // ── AABB collisions with per-pair cooldown ──
+    for (let i = 0; i < moonBlocks.length; i++) {
+      for (let j = i+1; j < moonBlocks.length; j++) {
+        const a = moonBlocks[i], b = moonBlocks[j];
+
+        // Skip pair if on cooldown (avoids vibration from repeated hits)
+        if (a.cd[j]) continue;
+
+        const overlapX = Math.min(a.x+a.w, b.x+b.w) - Math.max(a.x, b.x);
+        const overlapY = Math.min(a.y+a.h, b.y+b.h) - Math.max(a.y, b.y);
+
+        if (overlapX > 0 && overlapY > 0) {
+          // Swap velocities
+          const tvx = a.vx, tvy = a.vy;
+          a.vx = b.vx * BOUNCE;  a.vy = b.vy * BOUNCE;
+          b.vx = tvx  * BOUNCE;  b.vy = tvy  * BOUNCE;
+          a.rotV = (Math.random()-0.5) * 3;
+          b.rotV = (Math.random()-0.5) * 3;
+
+          // Push apart completely (overlap + 4px buffer to prevent sticking)
+          if (overlapX < overlapY) {
+            const push = overlapX/2 + 4;
+            a.x < b.x ? (a.x -= push, b.x += push) : (a.x += push, b.x -= push);
+          } else {
+            const push = overlapY/2 + 4;
+            a.y < b.y ? (a.y -= push, b.y += push) : (a.y += push, b.y -= push);
+          }
+
+          // 10-frame cooldown for this pair
+          a.cd[j] = 10;
+          b.cd[i] = 10;
+        }
+      }
+    }
+
+    moonRAF = requestAnimationFrame(physicsTick);
+  }
+
+  function returnToEarth() {
+    moonActive = false;
+    cancelAnimationFrame(moonRAF);
+
+    document.getElementById('moonBtn').classList.remove('active');
+    document.getElementById('moonBtnText').textContent = 'TO THE MOON';
+
+    moonBlocks.forEach(b => {
+      b.el.style.transition = 'top .85s cubic-bezier(.22,1,.36,1), left .85s cubic-bezier(.22,1,.36,1), transform .85s cubic-bezier(.22,1,.36,1)';
+      b.el.style.top        = b.oy + 'px';
+      b.el.style.left       = b.ox + 'px';
+      b.el.style.transform  = 'rotate(0deg)';
+    });
+
+    setTimeout(() => {
+      moonBlocks.forEach(({ el, orig }) => {
+        el.style.position   = orig.position;
+        el.style.top        = orig.top;
+        el.style.left       = orig.left;
+        el.style.right      = orig.right;
+        el.style.bottom     = orig.bottom;
+        el.style.width      = orig.width;
+        el.style.height     = orig.height;
+        el.style.margin     = orig.margin;
+        el.style.zIndex     = orig.zIndex;
+        el.style.transform  = orig.transform;
+        el.style.transition = orig.transition;
+        el.style.willChange = 'auto';
+      el.style.pointerEvents = '';
+      });
+      moonBlocks = [];
+    }, 870);
+  }
+</script>
+</body>
+</html>
